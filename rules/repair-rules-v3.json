@@ -1,8 +1,8 @@
 {
   "schemaVersion": 3,
-  "rulesVersion": "2026.12.08.1",
+  "rulesVersion": "2026.12.08.2",
   "minAppVersion": "1.0.4",
-  "notes": "公開OSSカメラDB拡充（主要カメラRAW/プロキシ/360/ドラレコ拡張子・独自FourCC・28プロファイル・MXF/TSフォールバック追加、sony_fullres_cluster_jpeg_v1維持）",
+  "notes": "公開OSSカメラDB拡充＋フェーズ2動画修復WASMプラグイン4本追加（Canon repi・Sony RTMD GOP・Insta360トレーラ保護・ドラレコGPS分離、sony_fullres_cluster_jpeg_v1維持）",
   "extensions": {
     "extraVideo": [
       "rsv",
@@ -893,6 +893,123 @@
       "sha256": "f6203e77e509337da73838c7b6ae0d9d638bcd27d53e71418434000a3eacd10d",
       "configJson": "",
       "maxFuel": null,
+      "maxMemoryMb": null
+    },
+    {
+      "id": "canon_caep_repi_v1",
+      "label": "Canon repi リカバリインデックス復元",
+      "enabled": true,
+      "hook": "after_builtin",
+      "priority": 110,
+      "mediaKinds": [
+        "video"
+      ],
+      "extensions": [
+        "mp4",
+        "mov",
+        "crm"
+      ],
+      "cameraIds": [
+        "canon_caep",
+        "canon_eos_header",
+        "canon_crm",
+        "canon_mvi"
+      ],
+      "cameraMakes": [],
+      "cameraModels": [],
+      "minSizeBytes": null,
+      "maxSizeBytes": null,
+      "wasmPath": "rules/wasm/canon_caep_repi_v1.wasm",
+      "sigPath": "rules/wasm/canon_caep_repi_v1.wasm.sig",
+      "sha256": "323acfa6bba3816bcf30eb359b79dd6c652fe07b5b73d952c9c4866bc5384673",
+      "configJson": "",
+      "maxFuel": 10000000000,
+      "maxMemoryMb": null
+    },
+    {
+      "id": "sony_rsv_rtmd_gop_v1",
+      "label": "Sony RSV / XAVC RTMD GOP 復元",
+      "enabled": true,
+      "hook": "after_builtin",
+      "priority": 120,
+      "mediaKinds": [
+        "video"
+      ],
+      "extensions": [
+        "rsv",
+        "mp4",
+        "mov"
+      ],
+      "cameraIds": [
+        "sony_rsv",
+        "sony_xavc",
+        "sony_msnv_mp4"
+      ],
+      "cameraMakes": [],
+      "cameraModels": [],
+      "minSizeBytes": null,
+      "maxSizeBytes": null,
+      "wasmPath": "rules/wasm/sony_rsv_rtmd_gop_v1.wasm",
+      "sigPath": "rules/wasm/sony_rsv_rtmd_gop_v1.wasm.sig",
+      "sha256": "9a9a594d50079cad95073e9a898eb41d196d77c4ce668bc6056d68dd272f6760",
+      "configJson": "",
+      "maxFuel": 10000000000,
+      "maxMemoryMb": null
+    },
+    {
+      "id": "insta360_insv_trailer_v1",
+      "label": "Insta360 INSV ストリーム復元・トレーラ保護",
+      "enabled": true,
+      "hook": "after_builtin",
+      "priority": 130,
+      "mediaKinds": [
+        "video"
+      ],
+      "extensions": [
+        "insv",
+        "prx",
+        "mp4",
+        "mov",
+        "lrv"
+      ],
+      "cameraIds": [
+        "insta360_insv",
+        "insta360_mp4"
+      ],
+      "cameraMakes": [],
+      "cameraModels": [],
+      "minSizeBytes": null,
+      "maxSizeBytes": null,
+      "wasmPath": "rules/wasm/insta360_insv_trailer_v1.wasm",
+      "sigPath": "rules/wasm/insta360_insv_trailer_v1.wasm.sig",
+      "sha256": "389e7bfe04d7d5fbd41784631f172174a88dec05fa58065f5c1277291b67ab7b",
+      "configJson": "",
+      "maxFuel": 10000000000,
+      "maxMemoryMb": null
+    },
+    {
+      "id": "dashcam_freegps_split_v1",
+      "label": "ドラレコ GPS チャンク分離復元",
+      "enabled": true,
+      "hook": "after_builtin",
+      "priority": 140,
+      "mediaKinds": [
+        "video"
+      ],
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "cameraIds": [],
+      "cameraMakes": [],
+      "cameraModels": [],
+      "minSizeBytes": null,
+      "maxSizeBytes": null,
+      "wasmPath": "rules/wasm/dashcam_freegps_split_v1.wasm",
+      "sigPath": "rules/wasm/dashcam_freegps_split_v1.wasm.sig",
+      "sha256": "d7d814ece9d1096fac23e3e11b7e8ae1ad3d7f39c26186d70f10f8b371deef71",
+      "configJson": "",
+      "maxFuel": 10000000000,
       "maxMemoryMb": null
     }
   ]
