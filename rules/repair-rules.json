@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "rulesVersion": "2026.12.07.1",
+  "minAppVersion": "1.0.1",
+  "notes": "初期修復ルールセット",
+  "extensions": {
+    "extraVideo": [],
+    "extraPhoto": [],
+    "extraRaw": []
+  },
+  "photoThresholds": {
+    "minWidth": 160,
+    "minHeight": 120,
+    "lowerGrayRejectRatio": 0.12,
+    "overallDeadRowRejectRatio": 0.20,
+    "verticalSeamRejectRatio": 2.15,
+    "thumbMinCorrelation": 0.72,
+    "thumbMaxRgbMae": 34.0,
+    "thumbMaxChromaMae": 22.0,
+    "thumbMaxRowP90": 55.0
+  },
+  "videoRecipes": {
+    "stage1ExtraArgs": [],
+    "stage3ExtraArgs": []
+  }
+}
