@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "rulesVersion": "2026.12.07.2",
+  "minAppVersion": "1.0.2",
+  "notes": "初期修復ルールセット（v2）",
+  "extensions": {
+    "extraVideo": ["rsv", "mdt", "lrf"],
+    "extraPhoto": [],
+    "extraRaw": [],
+    "extraMp4Family": ["rsv", "mdt", "lrf"]
+  },
+  "photoThresholds": {
+    "minWidth": 160,
+    "minHeight": 120,
+    "lowerGrayRejectRatio": 0.12,
+    "overallDeadRowRejectRatio": 0.20,
+    "verticalSeamRejectRatio": 2.15,
+    "thumbMinCorrelation": 0.72,
+    "thumbMaxRgbMae": 34.0,
+    "thumbMaxChromaMae": 22.0,
+    "thumbMaxRowP90": 55.0
+  },
+  "videoRecipes": {
+    "stage1ExtraArgs": [],
+    "stage2MuxExtraArgs": [],
+    "stage3ExtraArgs": []
+  },
+  "videoCarving": {
+    "maxNalBytes": 16000000,
+    "minInitialNalBytes": 16,
+    "initialScanLimitMb": 64,
+    "resyncScanLimitMb": 8,
+    "pcmResyncScanLimitMb": 2,
+    "defaultFps": 30.0,
+    "aacMaxFrameBytes": 8184,
+    "aacMinFrames": 960,
+    "skipBoxFourccs": ["gpmd", "tmcd", "rtmd", "GPMF"]
+  },
+  "cameraProfiles": [
+    {
+      "id": "sony_rsv",
+      "label": "Sony RSV",
+      "extensions": ["rsv"],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true
+    },
+    {
+      "id": "panasonic_mdt",
+      "label": "Panasonic MDT",
+      "extensions": ["mdt"],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true
+    },
+    {
+      "id": "gopro_mp4",
+      "label": "GoPro MP4",
+      "extensions": ["mp4"],
+      "filenamePrefixes": ["GH", "GX", "GOPR", "GP"],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": ["gpmd", "tmcd", "GPMF"]
+      }
+    },
+    {
+      "id": "dji_mp4",
+      "label": "DJI MP4 / LRF",
+      "extensions": ["mp4", "mov", "lrf"],
+      "filenamePrefixes": ["DJI_"],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true
+    },
+    {
+      "id": "sony_xavc",
+      "label": "Sony XAVC",
+      "extensions": ["mp4"],
+      "filenamePrefixes": [],
+      "ftypBrands": ["XAVC"],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": ["rtmd"]
+      }
+    }
+  ]
+}
