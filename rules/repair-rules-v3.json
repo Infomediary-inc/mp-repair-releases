@@ -1,20 +1,79 @@
 {
   "schemaVersion": 3,
-  "rulesVersion": "2026.12.07.4",
+  "rulesVersion": "2026.12.08.1",
   "minAppVersion": "1.0.4",
-  "notes": "SONY クラスタ分離 JPEG フル解像度復元プラグイン (sony_fullres_cluster_jpeg_v1) を OTA 追加",
+  "notes": "公開OSSカメラDB拡充（主要カメラRAW/プロキシ/360/ドラレコ拡張子・独自FourCC・28プロファイル・MXF/TSフォールバック追加、sony_fullres_cluster_jpeg_v1維持）",
   "extensions": {
     "extraVideo": [
       "rsv",
       "mdt",
-      "lrf"
+      "lrf",
+      "lrv",
+      "glv",
+      "360",
+      "insv",
+      "osv",
+      "prx",
+      "crm",
+      "3g2",
+      "f4v",
+      "mqv",
+      "qt",
+      "tod",
+      "trp",
+      "m2t",
+      "tp",
+      "mxf",
+      "mod",
+      "mpg",
+      "mpeg",
+      "vob",
+      "dv",
+      "webm",
+      "asf"
     ],
-    "extraPhoto": [],
-    "extraRaw": [],
+    "extraPhoto": [
+      "jpe",
+      "jfif",
+      "insp"
+    ],
+    "extraRaw": [
+      "rw2",
+      "pef",
+      "sr2",
+      "srf",
+      "nrw",
+      "crw",
+      "rwl",
+      "3fr",
+      "iiq",
+      "srw",
+      "x3f",
+      "erf",
+      "mrw",
+      "kdc",
+      "dcr",
+      "mef",
+      "ori",
+      "gpr",
+      "hif",
+      "mpo"
+    ],
     "extraMp4Family": [
       "rsv",
       "mdt",
-      "lrf"
+      "lrf",
+      "lrv",
+      "glv",
+      "360",
+      "insv",
+      "osv",
+      "prx",
+      "crm",
+      "3g2",
+      "f4v",
+      "mqv",
+      "qt"
     ]
   },
   "photoThresholds": {
@@ -43,9 +102,119 @@
     "mpfNoThumbMinCopyMcuRatio": 0.78
   },
   "videoRecipes": {
-    "stage1ExtraArgs": [],
+    "stage1ExtraArgs": [
+      {
+        "label": "MXF映像無劣化・音声AAC互換リマックス",
+        "inputArgs": [
+          "-err_detect",
+          "ignore_err",
+          "-fflags",
+          "+genpts+igndts+discardcorrupt"
+        ],
+        "outputArgs": [
+          "-map",
+          "0:v:0",
+          "-map",
+          "0:a:0?",
+          "-c:v",
+          "copy",
+          "-c:a",
+          "aac",
+          "-b:a",
+          "192k",
+          "-sn",
+          "-dn",
+          "-movflags",
+          "+faststart"
+        ],
+        "extensions": [
+          "mxf"
+        ],
+        "cameraIds": []
+      },
+      {
+        "label": "LPCM/独自トラック除外・映像無劣化MP4互換リマックス",
+        "inputArgs": [
+          "-err_detect",
+          "ignore_err",
+          "-fflags",
+          "+genpts+igndts+discardcorrupt"
+        ],
+        "outputArgs": [
+          "-map",
+          "0:v:0",
+          "-map",
+          "0:a:0?",
+          "-c:v",
+          "copy",
+          "-c:a",
+          "aac",
+          "-b:a",
+          "192k",
+          "-sn",
+          "-dn",
+          "-movflags",
+          "+faststart"
+        ],
+        "extensions": [
+          "mp4",
+          "rsv",
+          "mdt",
+          "insv",
+          "lrv",
+          "lrf",
+          "crm",
+          "osv",
+          "360",
+          "glv"
+        ],
+        "cameraIds": []
+      }
+    ],
     "stage2MuxExtraArgs": [],
-    "stage2TsExtraArgs": [],
+    "stage2TsExtraArgs": [
+      {
+        "label": "MPEG-TS強制デマクサ・音声AAC互換リマックス",
+        "inputArgs": [
+          "-f",
+          "mpegts",
+          "-probesize",
+          "50000000",
+          "-analyzeduration",
+          "50000000",
+          "-err_detect",
+          "ignore_err",
+          "-fflags",
+          "+genpts+igndts+discardcorrupt"
+        ],
+        "outputArgs": [
+          "-map",
+          "0:v:0",
+          "-map",
+          "0:a:0?",
+          "-c:v",
+          "copy",
+          "-c:a",
+          "aac",
+          "-b:a",
+          "192k",
+          "-sn",
+          "-dn",
+          "-movflags",
+          "+faststart"
+        ],
+        "extensions": [
+          "ts",
+          "m2ts",
+          "mts",
+          "tod",
+          "trp",
+          "m2t",
+          "tp"
+        ],
+        "cameraIds": []
+      }
+    ],
     "stage3ExtraArgs": []
   },
   "videoCarving": {
@@ -61,7 +230,13 @@
       "gpmd",
       "tmcd",
       "rtmd",
-      "GPMF"
+      "GPMF",
+      "free",
+      "skip",
+      "wide",
+      "camm",
+      "mebx",
+      "fdsc"
     ]
   },
   "cameraProfiles": [
@@ -74,7 +249,15 @@
       "filenamePrefixes": [],
       "ftypBrands": [],
       "headerSignatures": [],
-      "treatAsMp4Family": true
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "initialScanLimitMb": 128,
+        "resyncScanLimitMb": 16,
+        "skipBoxFourccs": [
+          "rtmd",
+          "nrtm"
+        ]
+      }
     },
     {
       "id": "panasonic_mdt",
@@ -85,19 +268,449 @@
       "filenamePrefixes": [],
       "ftypBrands": [],
       "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "initialScanLimitMb": 128,
+        "resyncScanLimitMb": 16,
+        "skipBoxFourccs": [
+          "PANA",
+          "pnot"
+        ]
+      }
+    },
+    {
+      "id": "insta360_insv",
+      "label": "Insta360 INSV / PRX",
+      "extensions": [
+        "insv",
+        "prx"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "initialScanLimitMb": 128,
+        "skipBoxFourccs": [
+          "camm",
+          "tmcd",
+          "free",
+          "skip"
+        ]
+      }
+    },
+    {
+      "id": "gopro_360_glv",
+      "label": "GoPro MAX 360 / GLV",
+      "extensions": [
+        "360",
+        "glv"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": [
+          "gpmd",
+          "tmcd",
+          "GPMF",
+          "fdsc",
+          "GPRO",
+          "DEVC",
+          "HMMT"
+        ]
+      }
+    },
+    {
+      "id": "dji_osv_lrf",
+      "label": "DJI OSV / LRF",
+      "extensions": [
+        "osv",
+        "lrf"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": [
+          "djmd",
+          "dbgi",
+          "tmcd"
+        ]
+      }
+    },
+    {
+      "id": "canon_crm",
+      "label": "Canon Cinema RAW Light (CRM)",
+      "extensions": [
+        "crm"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 64000000,
+        "initialScanLimitMb": 128,
+        "skipBoxFourccs": [
+          "CTMD",
+          "CNDM",
+          "CNCV",
+          "CNTH",
+          "CNDA",
+          "repi"
+        ]
+      }
+    },
+    {
+      "id": "sony_mqv",
+      "label": "Sony / Mobile QuickTime (MQV)",
+      "extensions": [
+        "mqv"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": [
+          "rtmd"
+        ]
+      }
+    },
+    {
+      "id": "camcorder_ts_extended",
+      "label": "HDV / Camcorder / SetTop TS (TOD/TRP/M2T/TP)",
+      "extensions": [
+        "tod",
+        "trp",
+        "m2t",
+        "tp"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": false,
+      "treatAsTsFamily": true
+    },
+    {
+      "id": "sony_xavc",
+      "label": "Sony XAVC",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [
+        "XAVC"
+      ],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "rtmd",
+          "nrtm",
+          "PRFT"
+        ]
+      }
+    },
+    {
+      "id": "sony_msnv_mp4",
+      "label": "Sony MSNV MP4",
+      "extensions": [
+        "mp4"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [
+        "MSNV"
+      ],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": [
+          "rtmd",
+          "nrtm"
+        ]
+      }
+    },
+    {
+      "id": "canon_caep",
+      "label": "Canon EOS (CAEP)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [
+        "CAEP"
+      ],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "resyncScanLimitMb": 16,
+        "skipBoxFourccs": [
+          "CTMD",
+          "CNDM",
+          "CNCV",
+          "CNTH",
+          "CNDA",
+          "repi"
+        ]
+      }
+    },
+    {
+      "id": "canon_eos_header",
+      "label": "Canon EOS Header Signature",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [
+        "Canon EOS",
+        "CNCV",
+        "CNTH"
+      ],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "CTMD",
+          "CNDM",
+          "CNCV",
+          "CNTH",
+          "CNDA",
+          "repi"
+        ]
+      }
+    },
+    {
+      "id": "panasonic_pana",
+      "label": "Panasonic LUMIX (pana)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [
+        "pana"
+      ],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "PANA",
+          "pnot"
+        ]
+      }
+    },
+    {
+      "id": "nikon_mov_mp4",
+      "label": "Nikon Z / DSLR (NCTG/NCDT)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [
+        "Nikon",
+        "NCTG",
+        "NCDT"
+      ],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "NCTG",
+          "NCDT",
+          "niko"
+        ]
+      }
+    },
+    {
+      "id": "leica_mov",
+      "label": "Leica MOV / MP4 (LCAG)",
+      "extensions": [
+        "mov",
+        "mp4"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [
+        "LCAG"
+      ],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "PANA",
+          "pnot"
+        ]
+      }
+    },
+    {
+      "id": "dji_header_mp4",
+      "label": "DJI Telemetry Header (djmd/dbgi)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [
+        "djmd",
+        "DJI meta",
+        "dbgi"
+      ],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "djmd",
+          "dbgi",
+          "tmcd"
+        ]
+      }
+    },
+    {
+      "id": "xtra_header_mp4",
+      "label": "Xtra Camera Header (xtmd)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [
+        "xtmd"
+      ],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": [
+          "xtmd",
+          "djmd",
+          "dbgi"
+        ]
+      }
+    },
+    {
+      "id": "gopro_header_mp4",
+      "label": "GoPro Telemetry Header (GPMF/GPRO)",
+      "extensions": [
+        "mp4",
+        "mov",
+        "lrv"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [
+        "GoPro MET",
+        "GPMF",
+        "GPRO"
+      ],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": [
+          "gpmd",
+          "tmcd",
+          "GPMF",
+          "fdsc",
+          "GPRO",
+          "DEVC",
+          "HMMT"
+        ]
+      }
+    },
+    {
+      "id": "zcam_header_mp4",
+      "label": "Z CAM Header (zcmd/imvtmeta)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [
+        "zcmd",
+        "imvtmeta",
+        "IMVT meta"
+      ],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "zcmd",
+          "tmcd"
+        ]
+      }
+    },
+    {
+      "id": "dashcam_freegps_header",
+      "label": "Dashcam GPS Header (freeGPS / LIGOGPSINFO / Nextbase / Kenwood)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [],
+      "headerSignatures": [
+        "hex:6672656547505320",
+        "LIGOGPSINFO",
+        "GPSDATA--",
+        "nbmt",
+        "gdat"
+      ],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "resyncScanLimitMb": 16,
+        "skipBoxFourccs": [
+          "free",
+          "skip",
+          "wide",
+          "gdat",
+          "nbmt",
+          "gps0",
+          "camm",
+          "tx3g"
+        ]
+      }
+    },
+    {
+      "id": "casio_caqv",
+      "label": "Casio Digital Camera (caqv)",
+      "extensions": [
+        "mov",
+        "mp4"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [
+        "caqv"
+      ],
+      "headerSignatures": [],
       "treatAsMp4Family": true
     },
     {
       "id": "gopro_mp4",
       "label": "GoPro MP4",
       "extensions": [
-        "mp4"
+        "mp4",
+        "lrv"
       ],
       "filenamePrefixes": [
         "GH",
         "GX",
         "GOPR",
-        "GP"
+        "GP",
+        "GS",
+        "GL"
       ],
       "ftypBrands": [],
       "headerSignatures": [],
@@ -106,7 +719,11 @@
         "skipBoxFourccs": [
           "gpmd",
           "tmcd",
-          "GPMF"
+          "GPMF",
+          "fdsc",
+          "GPRO",
+          "DEVC",
+          "HMMT"
         ]
       }
     },
@@ -119,28 +736,136 @@
         "lrf"
       ],
       "filenamePrefixes": [
-        "DJI_"
+        "DJI_",
+        "OSMO_"
       ],
       "ftypBrands": [],
       "headerSignatures": [],
-      "treatAsMp4Family": true
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "djmd",
+          "dbgi",
+          "tmcd"
+        ]
+      }
     },
     {
-      "id": "sony_xavc",
-      "label": "Sony XAVC",
+      "id": "insta360_mp4",
+      "label": "Insta360 MP4 / LRV",
       "extensions": [
-        "mp4"
+        "mp4",
+        "mov",
+        "lrv"
       ],
-      "filenamePrefixes": [],
-      "ftypBrands": [
-        "XAVC"
+      "filenamePrefixes": [
+        "PRO_VID_",
+        "PRO_LRV_",
+        "LRV_"
       ],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "camm",
+          "tmcd",
+          "free",
+          "skip"
+        ]
+      }
+    },
+    {
+      "id": "canon_mvi",
+      "label": "Canon EOS / PowerShot (MVI_)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [
+        "MVI_"
+      ],
+      "ftypBrands": [],
       "headerSignatures": [],
       "treatAsMp4Family": true,
       "carvingOverride": {
         "skipBoxFourccs": [
-          "rtmd"
+          "CTMD",
+          "CNDM",
+          "CNCV",
+          "CNTH",
+          "CNDA",
+          "repi"
         ]
+      }
+    },
+    {
+      "id": "fujifilm_dscf_video",
+      "label": "Fujifilm X / GFX Video (DSCF)",
+      "extensions": [
+        "mov",
+        "mp4"
+      ],
+      "filenamePrefixes": [
+        "DSCF"
+      ],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "maxNalBytes": 32000000,
+        "skipBoxFourccs": [
+          "FUJI",
+          "MVTG",
+          "tmcd"
+        ]
+      }
+    },
+    {
+      "id": "runcam_mp4",
+      "label": "RunCam FPV (RC_ / IF-RC)",
+      "extensions": [
+        "mp4",
+        "mov"
+      ],
+      "filenamePrefixes": [
+        "RC_",
+        "IF-RC"
+      ],
+      "ftypBrands": [],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "skipBoxFourccs": [
+          "free",
+          "skip"
+        ]
+      }
+    },
+    {
+      "id": "mobile_3gp_video",
+      "label": "3GPP / 3GPP2 Mobile Video",
+      "extensions": [
+        "3gp",
+        "3g2"
+      ],
+      "filenamePrefixes": [],
+      "ftypBrands": [
+        "3gp4",
+        "3gp5",
+        "3gp6",
+        "3g2a",
+        "3g2b",
+        "3g2c",
+        "KDDI",
+        "mmp4"
+      ],
+      "headerSignatures": [],
+      "treatAsMp4Family": true,
+      "carvingOverride": {
+        "aacMinFrames": 480
       }
     }
   ],
