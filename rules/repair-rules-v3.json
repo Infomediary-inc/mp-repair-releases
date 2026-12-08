@@ -1,8 +1,8 @@
 {
   "schemaVersion": 3,
-  "rulesVersion": "2026.12.08.3",
+  "rulesVersion": "2026.12.08.4",
   "minAppVersion": "1.0.4",
-  "notes": "MPEG-TS先頭孤立パケット除去・キーフレーム同期復元WASM（mpegts_sync_keyframe_v1）およびPNGチャンク・圧縮ストリーム部分復元WASM（png_chunk_inflate_repair_v1）を追加（既存プロファイル・5本WASM完全維持）",
+  "notes": "png_chunk_inflate_repair_v1 の途中切断部分切り詰め誤成功を禁止（全行完全復元のみ成功）・hif を写真/HEIC系へ分類",
   "extensions": {
     "extraVideo": [
       "rsv",
@@ -35,7 +35,8 @@
     "extraPhoto": [
       "jpe",
       "jfif",
-      "insp"
+      "insp",
+      "hif"
     ],
     "extraRaw": [
       "rw2",
@@ -56,7 +57,6 @@
       "mef",
       "ori",
       "gpr",
-      "hif",
       "mpo"
     ],
     "extraMp4Family": [
@@ -1061,7 +1061,7 @@
       "maxSizeBytes": 67108864,
       "wasmPath": "rules/wasm/png_chunk_inflate_repair_v1.wasm",
       "sigPath": "rules/wasm/png_chunk_inflate_repair_v1.wasm.sig",
-      "sha256": "69265be909962c33fd51b8a7d49d21a06c49a70341790c2b63c66e10f8a724a6",
+      "sha256": "b088a965ec4065a822965dfb5b38856b7f9fc53b5ee5f3389e0714cb88b29cea",
       "configJson": "",
       "maxFuel": 10000000000,
       "maxMemoryMb": null
