@@ -121,7 +121,7 @@
       <span class="badge loading">読み込み中...</span>
     </div>
     <h1>承認内容を読み込んでいます</h1>
-    <p class="done-msg">数秒お待ちください（Google アカウントでのログインは不要です）。</p>
+    <p class="done-msg">数秒お待ちください。</p>
   </div>
 
   <script>
@@ -152,7 +152,7 @@
           "</div>" +
           "<h1>" + esc(title) + "</h1>" +
           "<div class='result-box err'>" + esc(msg) + "</div>" +
-          "<div class='foot-note'>Google アカウント不要で動作します。解決しない場合は管理者へご連絡ください。</div>";
+          "<div class='foot-note'>解決しない場合は管理者へご連絡ください。</div>";
       }
 
       function callGas(payload) {
@@ -220,8 +220,7 @@
             ? "<div class='meta'>対象ルール版: <strong>" + esc(rec.rulesVersion) + "</strong></div>"
             : "") +
           "<div class='summary-box'>" + esc(rec.summary || "更新内容の詳細はありません。") + "</div>" +
-          actionHtml +
-          "<div class='foot-note'>Google アカウント・GitHub ログイン不要（どの端末・ブラウザからも承認できます）</div>";
+          actionHtml;
 
         var btnApprove = document.getElementById("btn-approve");
         var btnReject = document.getElementById("btn-reject");
