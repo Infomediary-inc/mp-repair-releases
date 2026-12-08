@@ -1,8 +1,8 @@
 {
   "schemaVersion": 3,
-  "rulesVersion": "2026.12.08.2",
+  "rulesVersion": "2026.12.08.3",
   "minAppVersion": "1.0.4",
-  "notes": "公開OSSカメラDB拡充＋フェーズ2動画修復WASMプラグイン4本追加（Canon repi・Sony RTMD GOP・Insta360トレーラ保護・ドラレコGPS分離、sony_fullres_cluster_jpeg_v1維持）",
+  "notes": "MPEG-TS先頭孤立パケット除去・キーフレーム同期復元WASM（mpegts_sync_keyframe_v1）およびPNGチャンク・圧縮ストリーム部分復元WASM（png_chunk_inflate_repair_v1）を追加（既存プロファイル・5本WASM完全維持）",
   "extensions": {
     "extraVideo": [
       "rsv",
@@ -890,7 +890,7 @@
       "maxSizeBytes": 67108864,
       "wasmPath": "rules/wasm/sony_fullres_cluster_jpeg_v1.wasm",
       "sigPath": "rules/wasm/sony_fullres_cluster_jpeg_v1.wasm.sig",
-      "sha256": "f6203e77e509337da73838c7b6ae0d9d638bcd27d53e71418434000a3eacd10d",
+      "sha256": "4d5f0dc0d6c5879ad80c22d5ecdda8fbdc10d340dcc415b4f047e76327b615ec",
       "configJson": "",
       "maxFuel": null,
       "maxMemoryMb": null
@@ -921,7 +921,7 @@
       "maxSizeBytes": null,
       "wasmPath": "rules/wasm/canon_caep_repi_v1.wasm",
       "sigPath": "rules/wasm/canon_caep_repi_v1.wasm.sig",
-      "sha256": "323acfa6bba3816bcf30eb359b79dd6c652fe07b5b73d952c9c4866bc5384673",
+      "sha256": "8625462f84d00d7525f294100723b7b22619499a13297df937cdfc9965f0aeca",
       "configJson": "",
       "maxFuel": 10000000000,
       "maxMemoryMb": null
@@ -951,7 +951,7 @@
       "maxSizeBytes": null,
       "wasmPath": "rules/wasm/sony_rsv_rtmd_gop_v1.wasm",
       "sigPath": "rules/wasm/sony_rsv_rtmd_gop_v1.wasm.sig",
-      "sha256": "9a9a594d50079cad95073e9a898eb41d196d77c4ce668bc6056d68dd272f6760",
+      "sha256": "5dc91add60e0f5839d50778e04ee9c6c4e1ceb05a740f742709db001086a81b9",
       "configJson": "",
       "maxFuel": 10000000000,
       "maxMemoryMb": null
@@ -982,7 +982,7 @@
       "maxSizeBytes": null,
       "wasmPath": "rules/wasm/insta360_insv_trailer_v1.wasm",
       "sigPath": "rules/wasm/insta360_insv_trailer_v1.wasm.sig",
-      "sha256": "389e7bfe04d7d5fbd41784631f172174a88dec05fa58065f5c1277291b67ab7b",
+      "sha256": "4abffc46dd24be1ba37d926d6844be0abd9f8f78b5ee5fc7cf3807d3a4e77252",
       "configJson": "",
       "maxFuel": 10000000000,
       "maxMemoryMb": null
@@ -1007,7 +1007,61 @@
       "maxSizeBytes": null,
       "wasmPath": "rules/wasm/dashcam_freegps_split_v1.wasm",
       "sigPath": "rules/wasm/dashcam_freegps_split_v1.wasm.sig",
-      "sha256": "d7d814ece9d1096fac23e3e11b7e8ae1ad3d7f39c26186d70f10f8b371deef71",
+      "sha256": "4e6f06f747799bbd3047f3ef78c2f6f621fe4fb0e6e810de29d61e15eb8af75b",
+      "configJson": "",
+      "maxFuel": 10000000000,
+      "maxMemoryMb": null
+    },
+    {
+      "id": "mpegts_sync_keyframe_v1",
+      "label": "MPEG-TS 先頭孤立パケット除去・キーフレーム同期復元",
+      "enabled": true,
+      "hook": "after_builtin",
+      "priority": 150,
+      "mediaKinds": [
+        "video"
+      ],
+      "extensions": [
+        "ts",
+        "m2ts",
+        "mts",
+        "tod",
+        "trp",
+        "m2t",
+        "tp"
+      ],
+      "cameraIds": [],
+      "cameraMakes": [],
+      "cameraModels": [],
+      "minSizeBytes": null,
+      "maxSizeBytes": null,
+      "wasmPath": "rules/wasm/mpegts_sync_keyframe_v1.wasm",
+      "sigPath": "rules/wasm/mpegts_sync_keyframe_v1.wasm.sig",
+      "sha256": "1095473a4c331d938102d98bfb4eba8820156df1a68d0265eb1ccc982052e400",
+      "configJson": "",
+      "maxFuel": 10000000000,
+      "maxMemoryMb": null
+    },
+    {
+      "id": "png_chunk_inflate_repair_v1",
+      "label": "PNG チャンク・圧縮ストリーム部分復元",
+      "enabled": true,
+      "hook": "after_builtin",
+      "priority": 160,
+      "mediaKinds": [
+        "photo"
+      ],
+      "extensions": [
+        "png"
+      ],
+      "cameraIds": [],
+      "cameraMakes": [],
+      "cameraModels": [],
+      "minSizeBytes": 64,
+      "maxSizeBytes": 67108864,
+      "wasmPath": "rules/wasm/png_chunk_inflate_repair_v1.wasm",
+      "sigPath": "rules/wasm/png_chunk_inflate_repair_v1.wasm.sig",
+      "sha256": "69265be909962c33fd51b8a7d49d21a06c49a70341790c2b63c66e10f8a724a6",
       "configJson": "",
       "maxFuel": 10000000000,
       "maxMemoryMb": null
