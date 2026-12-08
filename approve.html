@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>MP Re:pair ルール配信承認</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      max-width: 680px;
+      margin: 16px auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .app-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.02em;
+    }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge.wait { background: #dbeafe; color: #1d4ed8; }
+    .badge.ok { background: #dcfce7; color: #15803d; }
+    .badge.ng { background: #fee2e2; color: #b91c1c; }
+    .badge.loading { background: #e2e8f0; color: #475569; }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+    .meta {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 16px;
+    }
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.75;
+      word-break: break-word;
+      white-space: pre-wrap;
+      margin-bottom: 20px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 15px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity 0.15s ease, transform 0.05s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn.primary { background: #16a34a; color: #ffffff; }
+    .btn.secondary { background: #e2e8f0; color: #334155; }
+    .result-box {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+    .result-box.info { padding: 12px 14px; background: #eff6ff; color: #1e40af; }
+    .result-box.ok { padding: 14px; background: #dcfce7; color: #166534; font-weight: 700; }
+    .result-box.err { padding: 14px; background: #fee2e2; color: #991b1b; }
+    .done-msg {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #475569;
+    }
+    .foot-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="root" class="card">
+    <div class="top-row">
+      <span class="app-name">MP Re:pair 修復ルール配信確認</span>
+      <span class="badge loading">読み込み中...</span>
+    </div>
+    <h1>承認内容を読み込んでいます</h1>
+    <p class="done-msg">数秒お待ちください（Google アカウントでのログインは不要です）。</p>
+  </div>
+
+  <script>
+    (function () {
+      var DEFAULT_API_URL = "https://script.google.com/macros/s/AKfycbyQWFpzAkPPmW_oJDSthmzZ10cJ_C3N1ov-usUqnEPY654HI08qzCJEmGxxfyOTmfRKwA/exec";
+      var GAS_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+
+      var params = new URLSearchParams(window.location.search);
+      var token = (params.get("token") || "").trim();
+      var apiParam = (params.get("api") || "").trim();
+      var apiUrl = GAS_URL_RE.test(apiParam) ? apiParam : DEFAULT_API_URL;
+      var root = document.getElementById("root");
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderError(title, msg) {
+        root.innerHTML =
+          "<div class='top-row'>" +
+          "<span class='app-name'>MP Re:pair 修復ルール配信確認</span>" +
+          "<span class='badge ng'>エラー</span>" +
+          "</div>" +
+          "<h1>" + esc(title) + "</h1>" +
+          "<div class='result-box err'>" + esc(msg) + "</div>" +
+          "<div class='foot-note'>Google アカウント不要で動作します。解決しない場合は管理者へご連絡ください。</div>";
+      }
+
+      function callGas(payload) {
+        return fetch(apiUrl, {
+          method: "POST",
+          mode: "cors",
+          credentials: "omit",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        }).then(function (resp) {
+          if (!resp.ok) {
+            throw new Error("サーバー応答エラー (HTTP " + resp.status + ")");
+          }
+          return resp.text();
+        }).then(function (txt) {
+          try {
+            return JSON.parse(txt);
+          } catch (e) {
+            throw new Error("サーバー応答の解析に失敗しました。");
+          }
+        });
+      }
+
+      function renderApproval(rec) {
+        var badgeClass = "wait";
+        var badgeText = "承認待ち";
+        var actionHtml = "";
+
+        if (rec.status === "approved") {
+          badgeClass = "ok";
+          badgeText = "承認・配信指示済み";
+          actionHtml =
+            "<div class='done-msg'>この更新案はすでに承認済みです" +
+            (rec.decidedAt ? "（" + esc(rec.decidedAt) + "）" : "") +
+            "。全店舗へ自動配信されています。</div>";
+        } else if (rec.status === "rejected") {
+          badgeClass = "ng";
+          badgeText = "見送り（却下）済み";
+          actionHtml =
+            "<div class='done-msg'>この更新案は見送り（却下）済みです" +
+            (rec.decidedAt ? "（" + esc(rec.decidedAt) + "）" : "") +
+            "。</div>";
+        } else if (rec.isExpired) {
+          badgeClass = "ng";
+          badgeText = "有効期限切れ";
+          actionHtml =
+            "<div class='done-msg'>この承認リンクは有効期限（7日間）を過ぎています。</div>";
+        } else {
+          actionHtml =
+            "<div id='actions' class='actions'>" +
+            "<button id='btn-approve' class='btn primary' type='button'>承認して全店舗へ配信する</button>" +
+            "<button id='btn-reject' class='btn secondary' type='button'>今回は見送る（却下）</button>" +
+            "</div>" +
+            "<div id='result-box' class='result-box'></div>";
+        }
+
+        root.innerHTML =
+          "<div class='top-row'>" +
+          "<span class='app-name'>MP Re:pair 修復ルール配信確認</span>" +
+          "<span id='status-badge' class='badge " + badgeClass + "'>" + badgeText + "</span>" +
+          "</div>" +
+          "<h1>" + esc(rec.title || "新しい修復アップデート案") + "</h1>" +
+          (rec.rulesVersion
+            ? "<div class='meta'>対象ルール版: <strong>" + esc(rec.rulesVersion) + "</strong></div>"
+            : "") +
+          "<div class='summary-box'>" + esc(rec.summary || "更新内容の詳細はありません。") + "</div>" +
+          actionHtml +
+          "<div class='foot-note'>Google アカウント・GitHub ログイン不要（どの端末・ブラウザからも承認できます）</div>";
+
+        var btnApprove = document.getElementById("btn-approve");
+        var btnReject = document.getElementById("btn-reject");
+        if (btnApprove) {
+          btnApprove.addEventListener("click", function () { submitDecision("approve"); });
+        }
+        if (btnReject) {
+          btnReject.addEventListener("click", function () { submitDecision("reject"); });
+        }
+      }
+
+      function setBusy(busy) {
+        var a = document.getElementById("btn-approve");
+        var r = document.getElementById("btn-reject");
+        if (a) a.disabled = busy;
+        if (r) r.disabled = busy;
+      }
+
+      function submitDecision(decision) {
+        var label = decision === "approve"
+          ? "全店舗へ新しい修復アップデートを配信します。よろしいですか？"
+          : "今回のアップデート案を見送り（却下）にします。よろしいですか？";
+        if (!window.confirm(label)) return;
+
+        setBusy(true);
+        var box = document.getElementById("result-box");
+        box.className = "result-box info";
+        box.textContent = "処理中です。数秒お待ちください...";
+
+        callGas({
+          action: "decide_ota_approval",
+          token: token,
+          decision: decision
+        }).then(function (res) {
+          if (res && res.ok) {
+            var actions = document.getElementById("actions");
+            if (actions) actions.style.display = "none";
+            var badge = document.getElementById("status-badge");
+            if (badge) {
+              badge.className = decision === "approve" ? "badge ok" : "badge ng";
+              badge.textContent = decision === "approve" ? "承認・配信指示済み" : "見送り（却下）済み";
+            }
+            box.className = "result-box ok";
+            box.textContent = res.message || "処理が完了しました。";
+          } else {
+            setBusy(false);
+            box.className = "result-box err";
+            box.textContent = (res && res.message) ? res.message : "処理に失敗しました。";
+          }
+        }).catch(function (err) {
+          setBusy(false);
+          box.className = "result-box err";
+          box.textContent = "通信エラーが発生しました: " + (err && err.message ? err.message : String(err));
+        });
+      }
+
+      if (!token || token.length < 32) {
+        renderError("無効な承認リンクです", "Discord の最新通知に記載された専用リンクから開き直してください。");
+        return;
+      }
+
+      callGas({ action: "get_ota_approval", token: token })
+        .then(function (res) {
+          if (res && res.ok && res.approval) {
+            renderApproval(res.approval);
+          } else if (res && res.error === "UNAUTHORIZED") {
+            renderError(
+              "サーバー設定の更新が必要です",
+              "Google Apps Script（gas/Code.gs）がまだ最新版に再デプロイされていません。Apps Script を最新版で再デプロイしてから、このページを再読み込みしてください。"
+            );
+          } else {
+            renderError(
+              "承認画面を開けませんでした",
+              (res && res.message) ? res.message : "該当する更新案が見つかりません。"
+            );
+          }
+        })
+        .catch(function (err) {
+          renderError("通信エラーが発生しました", err && err.message ? err.message : String(err));
+        });
+    })();
+  </script>
+</body>
+</html>
