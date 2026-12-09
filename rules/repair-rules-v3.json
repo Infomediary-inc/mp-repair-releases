@@ -1,8 +1,8 @@
 {
   "schemaVersion": 3,
-  "rulesVersion": "2026.12.08.4",
+  "rulesVersion": "2026.12.08.5",
   "minAppVersion": "1.0.4",
-  "notes": "png_chunk_inflate_repair_v1 の途中切断部分切り詰め誤成功を禁止（全行完全復元のみ成功）・hif を写真/HEIC系へ分類",
+  "notes": "Big-Endian Canon repi解析・ヘッダ署名(hex:7265706983)追加、PNG末尾余剰展開許容、MPEG-TS複数キーフレーム/純ES救出対応、SONYクラスタ先頭SOI/暗部折り返し復元強化",
   "extensions": {
     "extraVideo": [
       "rsv",
@@ -475,7 +475,8 @@
       "headerSignatures": [
         "Canon EOS",
         "CNCV",
-        "CNTH"
+        "CNTH",
+        "hex:7265706983"
       ],
       "treatAsMp4Family": true,
       "carvingOverride": {
@@ -890,7 +891,7 @@
       "maxSizeBytes": 67108864,
       "wasmPath": "rules/wasm/sony_fullres_cluster_jpeg_v1.wasm",
       "sigPath": "rules/wasm/sony_fullres_cluster_jpeg_v1.wasm.sig",
-      "sha256": "4d5f0dc0d6c5879ad80c22d5ecdda8fbdc10d340dcc415b4f047e76327b615ec",
+      "sha256": "8b9dc3869767b16a5eaf575796d791cd0937647ddcb04eef6ce79794defffadf",
       "configJson": "",
       "maxFuel": null,
       "maxMemoryMb": null
@@ -921,7 +922,7 @@
       "maxSizeBytes": null,
       "wasmPath": "rules/wasm/canon_caep_repi_v1.wasm",
       "sigPath": "rules/wasm/canon_caep_repi_v1.wasm.sig",
-      "sha256": "8625462f84d00d7525f294100723b7b22619499a13297df937cdfc9965f0aeca",
+      "sha256": "134ac5fe6733e02ea5b1900a95089be18dd0daabf3823d634d2e5f10fd9e6f56",
       "configJson": "",
       "maxFuel": 10000000000,
       "maxMemoryMb": null
@@ -1037,7 +1038,7 @@
       "maxSizeBytes": null,
       "wasmPath": "rules/wasm/mpegts_sync_keyframe_v1.wasm",
       "sigPath": "rules/wasm/mpegts_sync_keyframe_v1.wasm.sig",
-      "sha256": "1095473a4c331d938102d98bfb4eba8820156df1a68d0265eb1ccc982052e400",
+      "sha256": "ac17c2d27183beeb3c4f89adb5f50040490f8bc330c3e8ca0b8d2461e44720c6",
       "configJson": "",
       "maxFuel": 10000000000,
       "maxMemoryMb": null
@@ -1061,7 +1062,7 @@
       "maxSizeBytes": 67108864,
       "wasmPath": "rules/wasm/png_chunk_inflate_repair_v1.wasm",
       "sigPath": "rules/wasm/png_chunk_inflate_repair_v1.wasm.sig",
-      "sha256": "b088a965ec4065a822965dfb5b38856b7f9fc53b5ee5f3389e0714cb88b29cea",
+      "sha256": "9bfd5f63225979252ed71e5799c3cbf144f336e66e36881f72c3698b669aa4ec",
       "configJson": "",
       "maxFuel": 10000000000,
       "maxMemoryMb": null
